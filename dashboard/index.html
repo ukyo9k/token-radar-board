@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — protocols that record no token, ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="sweep" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand">
+    <div class="dial" aria-hidden="true"><span class="needle"></span><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that <em>record no token</em>, ranked by the value a launch would imply today — and exactly how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model">
+  <div class="model-head">
+    <h2>How the implied value is built</h2>
+    <span class="formula">implied FDV = TVL &times; category multiple &times; momentum &times; age &times; breadth &times; scale</span>
+  </div>
+  <div class="model-grid">
+    <div><strong>Category multiple</strong><p>Median mcap/TVL of already-trading protocols in the same category, shrunk to the global median. Trading protocols calibrate; they are never ranked.</p></div>
+    <div><strong>Momentum</strong><p>7-day TVL change, clamped &plusmn;25%, damped to &plusmn;20%. Unreported takes a 3% cut, not a free pass.</p></div>
+    <div><strong>Age with no token</strong><p>Years tracked since listing, cap three: 0.85&times; newcomer to 1.15&times; long-running, still no token recorded.</p></div>
+    <div><strong>Breadth &amp; scale</strong><p>+2% per extra chain (cap +20%); above $50M value scales sublinearly. Versioned redeploys flagged and halved.</p></div>
+  </div>
+  <p class="caveat">“Records no token” is DefiLlama’s record, not proof none exists. Implied value is this board’s claim if the record stayed as it is — not a prediction that a token will launch.</p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <div class="seg" id="segment" role="group" aria-label="Segment">
+    <button data-seg="all" class="on">All blips</button>
+    <button data-seg="watchlist">Watchlist $50M+</button>
+    <button data-seg="early">Off-watchlist blips</button>
+    <button data-seg="strong">Strong signal 70+</button>
+  </div>
+  <label class="field">Category
+    <select id="category"><option value="">Every category</option></select>
+  </label>
+  <label class="field">Chain
+    <select id="chain"><option value="">Every chain</option></select>
+  </label>
+  <label class="field grow">Search
+    <input id="search" type="search" placeholder="name, slug, category…">
+  </label>
+  <label class="field">Sort
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="signal">Signal strength</option>
+      <option value="age">Age, no token</option>
+    </select>
+  </label>
+</section>
+
+<main class="layout">
+  <section class="board-wrap">
+    <div class="board-meta"><span id="count"></span><span class="hint">Click a row for its farm plan · click a column to sort</span></div>
+    <table class="board" id="board">
+      <thead><tr>
+        <th data-key="rank" class="num sortable">#</th>
+        <th data-key="name" class="sortable">Protocol</th>
+        <th data-key="category" class="sortable hide-m">Category</th>
+        <th data-key="tvl" class="num sortable">TVL</th>
+        <th data-key="change" class="num sortable hide-m">7d</th>
+        <th data-key="age" class="num sortable hide-m">Age</th>
+        <th data-key="signal" class="sortable hide-m">Signal</th>
+        <th data-key="rank" class="num sortable">Implied FDV</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No blips match those filters. Widen the sweep.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<section class="bench">
+  <div class="model-head">
+    <h2>Calibration: tokens that already trade</h2>
+    <span class="formula">kept off the board on purpose</span>
+  </div>
+  <p class="bench-note">These medians come from protocols whose token already trades (market cap recorded in the snapshot). They set each category’s multiple above — the radar borrows their pricing, then ranks only protocols that record no token.</p>
+  <div class="bench-grid" id="benchmarks"></div>
+</section>
+
+<footer>
+  <span id="foot"></span>
+  <span>Snapshot is frozen; values move only when the model does. Farm plans are research, not financial advice — size positions you can afford to leave for months.</span>
+</footer>
+
+<script src="zz-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
